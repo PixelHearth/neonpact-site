@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Pact: a neon fantasy card game</title>
+<meta name="description" content="Neon Pact is a neon fantasy card game of five warring elements. Pick a hero, build a 30-card deck and battle your way up the ladder. Play free in your browser.">
+<meta name="theme-color" content="#07060d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Neon Pact: a neon fantasy card game">
+<meta property="og:description" content="Five elements. Ten heroes. One pact. Play free in your browser.">
+<meta property="og:url" content="https://neonpact.se/">
+<meta property="og:image" content="https://neonpact.se/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307060d'/%3E%3Cpath d='M16 48V16l32 32V16' fill='none' stroke='%23ff2bd6' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M16 48V16l32 32V16' fill='none' stroke='%2322e6ff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/audiowide-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Audiowide;src:url(assets/fonts/audiowide-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Chakra;font-weight:400;src:url(assets/fonts/chakra-petch-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Chakra;font-weight:600;src:url(assets/fonts/chakra-petch-latin-600-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Chakra;font-weight:700;src:url(assets/fonts/chakra-petch-latin-700-normal.woff2) format("woff2");font-display:swap}
+:root{--bg:#07060d;--bg2:#0e0c18;--ink:#ecebf5;--mut:#a9a6c4;--pink:#ff2bd6;--cyan:#22e6ff;--lime:#9dff2e;--violet:#7a4dff;--amber:#ffb12b;--line:rgba(255,255,255,.1);--ac:var(--pink)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Chakra,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit}
+h1,h2,h3{font-family:Audiowide,sans-serif;font-weight:400;line-height:1.05;margin:0}
+.wrap{width:min(1180px,100% - 40px);margin:0 auto}
+.eyebrow{font:600 13px/1 Chakra,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--cyan);text-shadow:0 0 14px rgba(34,230,255,.6);margin-bottom:16px}
+.sec{padding:96px 0;position:relative}
+.sec h2{font-size:clamp(30px,5vw,54px);margin-bottom:14px;text-shadow:0 0 .5em rgba(255,43,214,.35)}
+.lead{color:var(--mut);max-width:640px;font-size:18px;margin:0 0 40px}
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(7,6,13,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:64px}
+.logo{font:400 22px Audiowide;letter-spacing:.06em;text-decoration:none;color:#fff;text-shadow:0 0 .3em var(--pink),0 0 .8em rgba(255,43,214,.6);margin-right:auto}
+nav a.l{font:600 14px Chakra;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--mut);transition:color .2s}nav a.l:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 16px Chakra;letter-spacing:.06em;text-decoration:none;padding:15px 28px;border-radius:14px;border:1.5px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}.btn:focus-visible,nav a:focus-visible,.tab:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.btn.p{background:linear-gradient(135deg,#ff2bd6,#8f3dff);color:#fff;box-shadow:0 0 0 0 rgba(255,43,214,.5),0 10px 30px rgba(255,43,214,.3)}.btn.p:hover{box-shadow:0 0 0 6px rgba(255,43,214,.16),0 14px 38px rgba(255,43,214,.45)}
+.btn.g{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.22);color:#fff}.btn.g:hover{background:rgba(255,255,255,.09);border-color:var(--cyan)}
+nav .btn{padding:10px 18px;font-size:14px}
+@media(max-width:820px){nav a.l{display:none}}
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;position:relative;padding:110px 0 70px;overflow:hidden;isolation:isolate}
+.strip{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);z-index:-2;opacity:.62}
+.strip{grid-template-columns:repeat(5,minmax(0,1fr))}.strip img{min-width:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:drift 24s ease-in-out infinite alternate}
+.strip img:nth-child(even){animation-direction:alternate-reverse}
+@keyframes drift{to{transform:scale(1.2) translateY(-2%)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,6,13,.94) 0,rgba(7,6,13,.72) 46%,rgba(7,6,13,.28) 100%),linear-gradient(0deg,var(--bg) 0,rgba(7,6,13,0) 34%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:center}
+.hero h1{font-size:clamp(54px,10.5vw,138px);color:#fff;text-shadow:0 0 .05em #ff2bd6,0 0 .2em #ff2bd6,0 0 .5em rgba(255,43,214,.55);margin:6px 0 22px}
+.hero h1 span{display:block}
+.hero p.sub{font-size:clamp(18px,2.2vw,23px);max-width:520px;color:#d9d6ee;margin:0 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:22px}
+.tiny{color:var(--mut);font-size:14px;letter-spacing:.04em}
+.fan{position:relative;height:min(560px,62vw);min-height:380px}
+.fan img{position:absolute;width:min(230px,40%);border-radius:14px;box-shadow:0 22px 50px rgba(0,0,0,.6);animation:bob 6s ease-in-out infinite}
+.fan img:nth-child(1){left:2%;top:18%;transform:rotate(-14deg);animation-delay:-1s}
+.fan img:nth-child(2){left:17%;top:7%;transform:rotate(-6deg);animation-delay:-2s}
+.fan img:nth-child(3){left:32%;top:0;width:min(270px,46%);z-index:3;box-shadow:0 0 50px rgba(160,100,255,.55),0 24px 60px rgba(0,0,0,.65)}
+.fan img:nth-child(4){left:50%;top:7%;transform:rotate(7deg);animation-delay:-3s}
+.fan img:nth-child(5){left:63%;top:18%;transform:rotate(15deg);animation-delay:-4s}
+@keyframes bob{50%{translate:0 -10px}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.fan{order:2;margin-top:20px}.hero::before{background:linear-gradient(0deg,var(--bg) 0,rgba(7,6,13,.62) 60%,rgba(7,6,13,.86) 100%)}.strip{grid-template-columns:repeat(3,1fr)}.strip img:nth-child(n+4){display:none}}
+/* stats */
+.stats{border-block:1px solid var(--line);background:var(--bg2)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:34px 0;text-align:center}
+.stat b{display:block;font:400 clamp(30px,5vw,50px) Audiowide;color:#fff;text-shadow:0 0 .4em var(--cyan)}
+.stat span{color:var(--mut);font-size:14px;letter-spacing:.16em;text-transform:uppercase}
+@media(max-width:600px){.stats .wrap{grid-template-columns:repeat(2,1fr);gap:22px}}
+/* how */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:20px;padding:30px 26px;position:relative;overflow:hidden}
+.step i{font:400 64px Audiowide;font-style:normal;position:absolute;right:18px;top:6px;color:rgba(255,255,255,.07)}
+.step h3{font-size:24px;margin-bottom:10px}.step p{margin:0;color:var(--mut)}
+.step:nth-child(1){--c:var(--pink)}.step:nth-child(2){--c:var(--cyan)}.step:nth-child(3){--c:var(--lime)}
+.step::after{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:var(--c);box-shadow:0 0 18px var(--c)}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+.flowbox{margin-top:56px;display:grid;grid-template-columns:340px 1fr;gap:44px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:34px}
+.flowbox h3{font-size:30px;margin-bottom:12px}.flowbox p{color:var(--mut);margin:0 0 12px}
+#ring{width:100%;height:auto}
+@media(max-width:820px){.flowbox{grid-template-columns:1fr;padding:24px}#ring{max-width:320px;margin:0 auto}}
+/* elements */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.tab{font:600 15px Chakra;letter-spacing:.1em;text-transform:uppercase;padding:11px 20px;border-radius:999px;background:rgba(255,255,255,.04);border:1.5px solid var(--line);color:var(--mut);cursor:pointer;transition:.2s}
+.tab[aria-selected=true]{color:#fff;border-color:var(--c);background:color-mix(in srgb,var(--c) 22%,transparent);box-shadow:0 0 22px color-mix(in srgb,var(--c) 50%,transparent)}
+.panel{position:relative;border-radius:26px;overflow:hidden;border:1.5px solid color-mix(in srgb,var(--ac) 60%,transparent);box-shadow:0 0 60px color-mix(in srgb,var(--ac) 28%,transparent);min-height:460px;display:grid;grid-template-columns:1.1fr .9fr;isolation:isolate;transition:border-color .3s,box-shadow .3s}
+.panel .bg{position:absolute;inset:0;z-index:-2}.panel .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:.7}
+.panel::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,6,13,.96) 0,rgba(7,6,13,.7) 55%,rgba(7,6,13,.15))}
+.pl{padding:40px 38px;align-self:center}
+.pl .fac{font:600 13px Chakra;letter-spacing:.26em;text-transform:uppercase;color:var(--ac);margin-bottom:10px}
+.pl h3{font-size:clamp(34px,5vw,56px);margin-bottom:14px;text-shadow:0 0 .4em color-mix(in srgb,var(--ac) 70%,transparent)}
+.pl p{margin:0 0 10px;color:#d9d6ee;max-width:420px}.pl .st{color:#fff;font-weight:600}
+.pl .my{margin-top:18px;font-size:14px;color:var(--mut);letter-spacing:.06em}.pl .my b{color:#fff}
+.pr{display:flex;gap:16px;align-items:flex-end;justify-content:center;padding:30px 28px}
+.pr figure{margin:0;text-align:center;width:44%;max-width:190px}
+.pr img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:2px solid var(--ac);box-shadow:0 0 30px color-mix(in srgb,var(--ac) 55%,transparent)}
+.pr figcaption{margin-top:10px;font:600 14px Chakra;letter-spacing:.04em}.pr small{display:block;color:var(--mut);font-weight:400;font-size:12.5px}
+.pr .pri{width:min(240px,70%);aspect-ratio:5/7;border-radius:18px;object-fit:cover}
+@media(max-width:820px){.panel{grid-template-columns:1fr;min-height:0}.panel::before{background:linear-gradient(180deg,rgba(7,6,13,.6),rgba(7,6,13,.95))}.pl{padding:30px 24px 6px}.pr{padding:14px 20px 30px}}
+/* heroes */
+.hgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.hc{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/4;border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent);background:#000;transition:transform .25s,box-shadow .25s}
+.hc:hover,.hc:focus-within{transform:translateY(-6px);box-shadow:0 0 34px color-mix(in srgb,var(--c) 55%,transparent)}
+.hc img{width:100%;height:100%;object-fit:cover}
+.hc div{position:absolute;inset:auto 0 0 0;padding:44px 14px 14px;background:linear-gradient(0deg,rgba(7,6,13,.96) 30%,rgba(7,6,13,0))}
+.hc b{display:block;font:400 17px Audiowide}.hc em{display:block;font-style:normal;font-size:12.5px;color:var(--mut);letter-spacing:.04em}
+.hc span{display:block;margin-top:8px;font-size:13.5px;color:#fff;line-height:1.35}.hc span u{text-decoration:none;color:var(--c);font-weight:700}
+@media(max-width:980px){.hgrid{grid-template-columns:repeat(3,1fr)}}@media(max-width:560px){.hgrid{grid-template-columns:repeat(2,1fr);gap:12px}.hc span{font-size:12.5px}}
+/* mythics */
+.mscroll{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 20px 30px;margin:0 -20px;scrollbar-width:thin;scrollbar-color:#3a3556 transparent}
+.mc{flex:0 0 min(300px,78vw);scroll-snap-align:center;border-radius:22px;overflow:hidden;position:relative;aspect-ratio:5/7;border:2px solid var(--c);box-shadow:0 0 40px color-mix(in srgb,var(--c) 40%,transparent)}
+.mc img{width:100%;height:100%;object-fit:cover}
+.mc div{position:absolute;inset:auto 0 0 0;padding:70px 18px 18px;background:linear-gradient(0deg,rgba(7,6,13,.97) 45%,rgba(7,6,13,0))}
+.mc small{font:600 12px Chakra;letter-spacing:.22em;text-transform:uppercase;color:var(--c)}.mc h3{font-size:21px;margin:6px 0 8px}.mc p{margin:0;font-size:14.5px;color:#d9d6ee;line-height:1.45}
+/* updates */
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.up{border:1px solid var(--line);border-radius:20px;padding:26px 22px;background:var(--bg2);position:relative}
+.up b{display:block;font:400 34px Audiowide;color:var(--c);text-shadow:0 0 .5em color-mix(in srgb,var(--c) 60%,transparent)}.up small{color:var(--mut);letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+.up h3{font-size:20px;margin:12px 0 8px}.up p{margin:0;color:var(--mut);font-size:15px}
+.up.next{border-style:dashed;background:transparent}
+@media(max-width:980px){.tl{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.tl{grid-template-columns:1fr}}
+/* features */
+.fg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ft{padding:24px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.ft h3{font-size:19px;margin-bottom:8px;color:#fff}.ft p{margin:0;color:var(--mut);font-size:15.5px}
+@media(max-width:860px){.fg{grid-template-columns:1fr 1fr}}@media(max-width:560px){.fg{grid-template-columns:1fr}}
+/* get */
+.get{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.gc{border-radius:24px;padding:36px 32px;border:1.5px solid var(--line);background:var(--bg2);display:flex;flex-direction:column;gap:14px}
+.gc.full{border-color:rgba(255,43,214,.6);box-shadow:0 0 60px rgba(255,43,214,.18);background:linear-gradient(160deg,rgba(255,43,214,.1),var(--bg2) 60%)}
+.gc h3{font-size:30px}.gc ul{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:9px;color:#d9d6ee}
+.gc li{padding-left:26px;position:relative}.gc li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:12px;border-radius:3px;background:var(--cyan);box-shadow:0 0 12px var(--cyan);transform:rotate(45deg) scale(.8)}
+.gc.full li::before{background:var(--pink);box-shadow:0 0 12px var(--pink)}
+.gc .btn{margin-top:auto;align-self:flex-start}
+@media(max-width:980px){.get{grid-template-columns:1fr}}
+.btn.off{background:rgba(255,255,255,.05);border-color:var(--line);color:var(--mut);cursor:default;pointer-events:none}
+/* footer */
+footer{border-top:1px solid var(--line);padding:46px 0 60px;color:var(--mut);font-size:14.5px;background:var(--bg2)}
+footer .wrap{display:grid;gap:14px}
+footer .row{display:flex;flex-wrap:wrap;gap:8px 24px}footer a{text-decoration:none;color:#d9d6ee;border-bottom:1px solid rgba(255,255,255,.2)}footer a:hover{color:#fff;border-color:var(--cyan)}
+footer .big{font:400 26px Audiowide;color:#fff}
+/* tips */
+.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:t}
+.tp{padding:26px 24px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));position:relative;counter-increment:t}
+.tp::before{content:counter(t);font:400 34px Audiowide;color:var(--cyan);text-shadow:0 0 .5em var(--cyan);display:block;margin-bottom:8px}
+.tp h3{font-size:19px;margin-bottom:8px}.tp p{margin:0;color:var(--mut);font-size:15.5px}
+@media(max-width:860px){.tips{grid-template-columns:1fr 1fr}}@media(max-width:560px){.tips{grid-template-columns:1fr}}
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="#top">NEON PACT</a><a class="l" href="#how">How it plays</a><a class="l" href="#deck">Deck tips</a><a class="l" href="#elements">Elements</a><a class="l" href="#heroes">Heroes</a><a class="l" href="#mythics">Mythics</a><a class="l" href="#updates">Updates</a><a class="btn p" href="#get">Play now</a></div></nav>
+
+<header class="hero" id="top">
+ <div class="strip" aria-hidden="true"><img src="assets/img/m_pink_501.webp" alt=""><img src="assets/img/m_cyan_501.webp" alt=""><img src="assets/img/m_lime_501.webp" alt=""><img src="assets/img/m_violet_501.webp" alt=""><img src="assets/img/m_amber_501.webp" alt=""></div>
+ <div class="wrap">
+  <div>
+   <div class="eyebrow">A PixelHearth fantasy card game</div>
+   <h1><span>NEON</span><span>PACT</span></h1>
+   <p class="sub">Five warring elements. Ten heroes. One pact. Build a 30-card deck, feed the elements and climb the ladder against the AI.</p>
+   <div class="cta"><a class="btn p" href="https://pixelhearth.itch.io/neon-pact" target="_blank" rel="noopener">Play free in your browser</a><a class="btn g" href="https://pixelhearth.itch.io/neon-pact-full-edition" target="_blank" rel="noopener">Get the full edition</a></div>
+   <div class="tiny">Works on phone and desktop. Made by one person.</div>
+  </div>
+  <div class="fan" aria-hidden="true"><img src="assets/img/card_pink_115.webp" alt=""><img src="assets/img/card_cyan_115.webp" alt=""><img src="assets/img/card_prism_501.webp" alt=""><img src="assets/img/card_lime_141.webp" alt=""><img src="assets/img/card_violet_140.webp" alt=""></div>
+ </div>
+</header>
+
+<section class="stats"><div class="wrap"><div class="stat"><b>297</b><span>cards</span></div><div class="stat"><b>10</b><span>heroes</span></div><div class="stat"><b>5+1</b><span>elements</span></div><div class="stat"><b>Free</b><span>card updates</span></div></div></section>
+
+<section class="sec" id="how"><div class="wrap">
+ <div class="eyebrow rv">How it plays</div><h2 class="rv">Easy to learn. Hard to master.</h2>
+ <p class="lead rv">Every match is a duel between two heroes. You play minions, spells, Mods and Snares on a shared board and try to bring the other hero down.</p>
+ <div class="steps">
+  <div class="step rv"><i>1</i><h3>Pick a hero</h3><p>Each hero has an element and a hero power you can use once a turn for 2 energy. Spark, Freeze, Plate, Unearth: your hero shapes your style.</p></div>
+  <div class="step rv"><i>2</i><h3>Build 30 cards</h3><p>Your deck draws on your hero's element, the element that feeds it, and colourless Prism cards. Up to two copies of a card, one for Legendary and Mythic.</p></div>
+  <div class="step rv"><i>3</i><h3>Outplay the board</h3><p>Energy grows every turn up to ten. Minions attack minions or the enemy hero, Mods stay on, and Snares spring when your rival least expects it.</p></div>
+ </div>
+ <div class="flowbox rv">
+  <svg id="ring" viewBox="0 0 400 400" role="img" aria-label="The Flow cycle: Wood feeds Fire, Fire feeds Earth, Earth feeds Metal, Metal feeds Water, Water feeds Wood"></svg>
+  <div><div class="eyebrow">The Flow cycle</div><h3>The elements feed each other.</h3><p>Wood feeds Fire, Fire feeds Earth, Earth feeds Metal, Metal feeds Water, and Water feeds Wood again.</p><p>Play a card of the element that feeds a card earlier in the same turn and that card gets its Flow bonus. Turn order stops being a detail and starts being the whole puzzle.</p></div>
+ </div>
+</div></section>
+
+<section class="sec" id="deck"><div class="wrap">
+ <div class="eyebrow rv">Deck building tips</div><h2 class="rv">Build your first deck.</h2>
+ <p class="lead rv">A deck is 30 cards. These six habits make a solid first one.</p>
+ <div class="tips">
+  <div class="tp rv"><h3>Use your hero's two elements</h3><p>Your deck draws from your hero's element, the element that feeds it, and colourless Prism cards. Fire decks, for example, can use Wood cards.</p></div>
+  <div class="tp rv"><h3>Plan for Flow</h3><p>Play the feeding element first, then the card that wants it. Cards marked FLOW get their bonus when you do.</p></div>
+  <div class="tp rv"><h3>Build a curve</h3><p>Energy grows by one each turn up to ten. Fill the early turns with cheap cards and keep the expensive ones few.</p></div>
+  <div class="tp rv"><h3>Mix minions and answers</h3><p>You need creatures to pressure the enemy and spells or removal to deal with Guard and big threats.</p></div>
+  <div class="tp rv"><h3>Pick one big finisher</h3><p>You can take two copies of most cards, but only one of each Legendary and Mythic. One strong top-end card is enough to start.</p></div>
+  <div class="tp rv"><h3>Save it and tune it</h3><p>Save your deck, play a few matches, then swap out the cards that never worked. The full edition has nine deck slots.</p></div>
+ </div>
+</div></section>
+
+<section class="sec" id="elements" style="background:linear-gradient(180deg,var(--bg),var(--bg2) 50%,var(--bg))"><div class="wrap">
+ <div class="eyebrow rv">Five elements and a wild card</div><h2 class="rv">Choose your pact.</h2>
+ <p class="lead rv">Five elements once went to war under a machine of pure light. Each one plays its own way.</p>
+ <div class="tabs rv" role="tablist" aria-label="Elements" id="tabs"></div>
+ <div class="panel rv" id="panel" role="tabpanel"></div>
+</div></section>
+
+<section class="sec" id="heroes"><div class="wrap">
+ <div class="eyebrow rv">Ten heroes</div><h2 class="rv">Two for every element.</h2>
+ <p class="lead rv">Every hero comes with a signature Legendary and a hero power that changes how you play.</p>
+ <div class="hgrid" id="hgrid"></div>
+</div></section>
+
+<section class="sec" id="mythics" style="background:var(--bg2)"><div class="wrap">
+ <div class="eyebrow rv">Full-art Mythics</div><h2 class="rv">Rarer than rare.</h2>
+ <p class="lead rv">Mythic cards fill the whole frame, arrive with their own entrance and can turn a match on its own.</p>
+ <div class="mscroll" id="mscroll" tabindex="0" aria-label="Mythic cards, scroll sideways"></div>
+</div></section>
+
+<section class="sec" id="updates"><div class="wrap">
+ <div class="eyebrow rv">New cards keep coming</div><h2 class="rv">Every update is free.</h2>
+ <p class="lead rv">Owners of the full edition get every new pack of cards at no extra cost.</p>
+ <div class="tl">
+  <div class="up rv" style="--c:var(--pink)"><b>14</b><small>cards</small><h3>Pact of Skyfire</h3><p>Hero damage, Flyers and answers to Guard, for faster and bolder decks.</p></div>
+  <div class="up rv" style="--c:var(--violet)"><b>20</b><small>cards</small><h3>Unbreakable and Wither</h3><p>Creatures that survive destroy-all spells, and effects that shrink everything on the board.</p></div>
+  <div class="up rv" style="--c:var(--cyan)"><b>25</b><small>cards</small><h3>Pact of Echoes</h3><p>The Chain keyword rewards back-to-back plays, and Twin pairs grow stronger together.</p></div>
+  <div class="up next rv" style="--c:var(--amber)"><b>+</b><small>next</small><h3>More packs on the way</h3><p>Follow PixelHearth to see the next pack the moment it is announced.</p></div>
+ </div>
+</div></section>
+
+<section class="sec" style="background:var(--bg2)"><div class="wrap">
+ <div class="eyebrow rv">Inside the game</div><h2 class="rv">More than a ladder.</h2>
+ <p class="lead rv"></p>
+ <div class="fg">
+  <div class="ft rv"><h3>Open packs</h3><p>Win matches to earn packs and grow your collection, card by card.</p></div>
+  <div class="ft rv"><h3>Save your decks</h3><p>Tune and name your own decks and switch between them before every match.</p></div>
+  <div class="ft rv"><h3>Daily challenge</h3><p>A new challenge every day, with weekly rewards for coming back.</p></div>
+  <div class="ft rv"><h3>Guided tutorial</h3><p>A short guided first match shows every step, so you can jump straight in.</p></div>
+  <div class="ft rv"><h3>Mods and Snares</h3><p>Attach upgrades that stay on your minions, and set traps your rival has to guess.</p></div>
+  <div class="ft rv"><h3>No account needed</h3><p>Just open it and play. Your progress is saved on your own device.</p></div>
+ </div>
+</div></section>
+
+<section class="sec" id="get"><div class="wrap">
+ <div class="eyebrow rv">Play Neon Pact</div><h2 class="rv">Start free. Go all in when you are ready.</h2>
+ <p class="lead rv"></p>
+ <div class="get">
+  <div class="gc rv"><h3>Free edition</h3><ul><li>Play in your browser, nothing to install</li><li>Three heroes and 121 cards to try</li><li>Ladder, quick matches and deck building</li></ul><a class="btn p" href="https://pixelhearth.itch.io/neon-pact" target="_blank" rel="noopener">Play free</a></div>
+  <div class="gc full rv"><h3>Full edition</h3><ul><li>All ten heroes and 297 cards</li><li>Daily challenges, packs and nine deck slots</li><li>Every future card update included</li></ul><a class="btn p" href="https://pixelhearth.itch.io/neon-pact-full-edition" target="_blank" rel="noopener">Get the full edition</a></div>
+   <div class="gc rv"><h3>Android app</h3><ul><li>The full edition as an app on your phone</li><li>All ten heroes and 297 cards</li><li>Share and rate buttons built in</li></ul><span class="btn off">Coming soon to Google Play</span></div>
+ </div>
+</div></section>
+
+<footer><div class="wrap">
+ <div class="big">NEON PACT</div>
+ <div class="row"><a href="https://pixelhearth.itch.io" target="_blank" rel="noopener">PixelHearth on itch.io</a><a href="https://www.instagram.com/thepixelhearth/" target="_blank" rel="noopener">Instagram</a><a href="https://itch.io/blog/1778258/neon-pact-privacy-policy-and-terms-of-use" target="_blank" rel="noopener">Privacy Policy and Terms</a></div>
+ <div>Neon Pact is a fantasy card game by PixelHearth. Card art made with Midjourney. Game code written with AI assistance.</div>
+ <div>© 2026 PixelHearth. All rights reserved.</div>
+</div></footer>
+
+<script>
+const EL={
+ fire:{n:"Fire",c:"#ff2bd6",fac:"Pink Pulse",set:"The Ashline, the neon city that never sleeps.",st:"Fast and aggressive.",h:["kira","jax"],my:"pink_501",myn:"Pyrrhax, the Neon Dragon"},
+ water:{n:"Water",c:"#22e6ff",fac:"Cyan Circuit",set:"The Drowned Grid, where the tide has a temper.",st:"Freeze, draw cards and take control.",h:["nerith","lyra"],my:"cyan_501",myn:"Aqueron, the Tidal God"},
+ wood:{n:"Wood",c:"#9dff2e",fac:"Lime Overgrowth",set:"The Overgrowth swallowed the old world, root by root.",st:"Big creatures and energy ramp.",h:["sylva","torrin"],my:"lime_501",myn:"Heartwood, the Living Grove"},
+ earth:{n:"Earth",c:"#7a4dff",fac:"Violet Static",set:"The Bonelands, where fossils walk again.",st:"Drain life and raise the fallen.",h:["rook","kaya"],my:"violet_501",myn:"Terrorex Prime"},
+ metal:{n:"Metal",c:"#ffb12b",fac:"Amber Forge",set:"The Forge, where machines learn to fight.",st:"Armor, Mods and upgrades.",h:["ada","kestrel"],my:"amber_501",myn:"Chronos Engine"},
+ prism:{n:"Prism",c:"#c9a6ff",fac:"The Dawn",set:"Light and crystal beings, bound to no single element.",st:"Glue cards that count as any element for Flow.",h:[],my:"prism_501",myn:"Kaleidos, the Living Prism"}
+};
+const HERO={
+ kira:["Kira Blaze","Street-racer captain","Spark","Deal 1 damage","fire"],jax:["Jax Ember","Pit-fight champion","Rally","A friendly minion gets +2 Attack this turn","fire"],
+ nerith:["Captain Nerith","Deep-sea explorer","Undertow","Freeze an enemy minion","water"],lyra:["Lyra Tidecaller","Siren of the deep","Deep Insight","Draw a card, your hero takes 2 damage","water"],
+ sylva:["Sylva Thornroot","Ancient druid","Overgrow","A friendly minion gets +2 Health","wood"],torrin:["Torrin Oakhide","Half-treant ranger","Grow","A friendly minion gets +1/+1","wood"],
+ rook:["Rook Fossilhand","Fossil hunter","Unearth","Summon a 1/1 Bone Raptor","earth"],kaya:["Kaya Stonehorn","Triceratops rider","Leech Stone","1 damage to a minion, restore 1 Health to your hero","earth"],
+ ada:["Ada Brask","Forgemaster mech pilot","Plate","Gain 2 Armor","metal"],kestrel:["Kestrel","The last android","Fabricate","Add a 1-cost Spare Part Mod to your hand","metal"]
+};
+const MY=[["fire","pink_501","Pyrrhax, the Neon Dragon","Rush. On Play: deal 3 damage to all enemy minions."],["water","cyan_501","Aqueron, the Tidal God","At the start of your turn, draw a card and Freeze a random enemy minion."],["wood","lime_501","Heartwood, the Living Grove","Guard. At the start of your turn, summon a 2/2 Sapling with Guard."],["earth","violet_501","Terrorex Prime","Drain. On Play: destroy an enemy minion."],["metal","amber_501","Chronos Engine","Your minions have Rush."],["prism","prism_501","Kaleidos, the Living Prism","Flying. Your Flow cards are always fed. Each Flow bonus deals 2 damage to a random enemy."]];
+const $=s=>document.querySelector(s);
+// tabs + panel
+const tabs=$("#tabs"),panel=$("#panel");
+Object.keys(EL).forEach((k,i)=>{const b=document.createElement("button");b.className="tab";b.type="button";b.role="tab";b.textContent=EL[k].n;b.style.setProperty("--c",EL[k].c);b.dataset.k=k;b.setAttribute("aria-selected",i==0);b.onclick=()=>show(k);tabs.appendChild(b)});
+function show(k){const e=EL[k];panel.style.setProperty("--ac",e.c);tabs.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.k==k));
+ const heroes=e.h.map(h=>`<figure><img src="assets/img/hero_${h}.webp" alt="${HERO[h][0]}" loading="lazy"><figcaption>${HERO[h][0]}<small>${HERO[h][1]}</small></figcaption></figure>`).join("")||`<img class="pri" src="assets/img/m_${e.my}.webp" alt="${e.myn}" loading="lazy">`;
+ panel.innerHTML=`<div class="bg"><img src="assets/img/m_${e.my}.webp" alt=""></div><div class="pl"><div class="fac">${e.fac}</div><h3>${e.n}</h3><p>${e.set}</p><p class="st">${e.st}</p><div class="my">Mythic: <b>${e.myn}</b></div></div><div class="pr">${heroes}</div>`}
+show("fire");
+// heroes grid
+$("#hgrid").innerHTML=Object.keys(HERO).map(h=>{const d=HERO[h];return `<article class="hc rv" style="--c:${EL[d[4]].c}" tabindex="0"><img src="assets/img/hero_${h}.webp" alt="${d[0]}" loading="lazy"><div><b>${d[0]}</b><em>${d[1]}</em><span><u>${d[2]}.</u> ${d[3]}.</span></div></article>`}).join("");
+// mythics
+$("#mscroll").innerHTML=MY.map(m=>`<article class="mc" style="--c:${EL[m[0]].c}"><img src="assets/img/m_${m[1]}.webp" alt="${m[2]}" loading="lazy"><div><small>${EL[m[0]].n} Mythic</small><h3>${m[2]}</h3><p>${m[3]}</p></div></article>`).join("");
+// flow ring
+(()=>{const svg=$("#ring"),order=[["wood","#9dff2e"],["fire","#ff2bd6"],["earth","#7a4dff"],["metal","#ffb12b"],["water","#22e6ff"]];const cx=200,cy=200,R=135,r=40;let s=`<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ecebf5"/></marker></defs>`;
+ const pt=(i,rad)=>{const a=(-90+i*72)*Math.PI/180;return [cx+rad*Math.cos(a),cy+rad*Math.sin(a)]};
+ for(let i=0;i<5;i++){const a0=(-90+i*72+17)*Math.PI/180,a1=(-90+(i+1)*72-17)*Math.PI/180;const x0=cx+R*Math.cos(a0),y0=cy+R*Math.sin(a0),x1=cx+R*Math.cos(a1),y1=cy+R*Math.sin(a1);s+=`<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" fill="none" stroke="rgba(236,235,245,.55)" stroke-width="2.5" marker-end="url(#ah)"/>`}
+ order.forEach((o,i)=>{const [x,y]=pt(i,R);s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#0e0c18" stroke="${o[1]}" stroke-width="3" style="filter:drop-shadow(0 0 10px ${o[1]})"/><text x="${x}" y="${y+5}" text-anchor="middle" font-family="Audiowide" font-size="15" fill="#fff">${o[0].toUpperCase()}</text>`});
+ s+=`<text x="200" y="196" text-anchor="middle" font-family="Audiowide" font-size="22" fill="#fff">FLOW</text><text x="200" y="220" text-anchor="middle" font-family="Chakra" font-size="13" fill="#a9a6c4">feeds the next</text>`;svg.innerHTML=s})();
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
